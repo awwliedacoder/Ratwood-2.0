@@ -160,13 +160,15 @@
 		return
 	duration = world.time + original_duration
 
-	var/original_duration = duration
+/datum/status_effect/proc/multiply()
+	var/original_duration = initial(duration)
 	var/list/original_reduction = effectedstats
 	var/list/new_reduction = list()
 
 	if(original_reduction.len > 0)
-			VALUE *= 2
-			new_reduction[STAT] = VALUE
+		for(var/r in original_reduction)
+			new_reduction[r] = new_reduction[r]*2
+		
 		effectedstats = new_reduction
 
 	duration = world.time + (original_duration * 2)
