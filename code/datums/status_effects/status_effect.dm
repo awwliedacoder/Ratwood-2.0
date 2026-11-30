@@ -166,9 +166,9 @@
 	var/list/new_reduction = list()
 
 	if(original_reduction.len > 0)
-		for(var/r in original_reduction)
-			new_reduction[r] = new_reduction[r]*2
-		
+		for(var/STAT, VALUE in original_reduction)
+			VALUE *= 2
+			new_reduction[STAT] = VALUE
 		effectedstats = new_reduction
 
 	duration = world.time + (original_duration * 2)
